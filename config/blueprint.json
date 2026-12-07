@@ -42,36 +42,7 @@
         "path": "wordpress/plugins/wic-training-platform"
       },
       "options": {
-        "activate": true,
-        "targetFolderName": "wic-training-platform"
-      }
-    },
-    {
-      "step": "installTheme",
-      "themeData": {
-        "resource": "git:directory",
-        "url": "https://github.com/vivekvcr/livewell-wic-demo",
-        "ref": "main",
-        "refType": "branch",
-        "path": "wordpress/themes/brushart-wic-theme"
-      },
-      "options": {
-        "activate": false,
-        "targetFolderName": "brushart-wic-theme"
-      }
-    },
-    {
-      "step": "installTheme",
-      "themeData": {
-        "resource": "git:directory",
-        "url": "https://github.com/vivekvcr/livewell-wic-demo",
-        "ref": "main",
-        "refType": "branch",
-        "path": "wordpress/themes/livewell-wic-theme"
-      },
-      "options": {
-        "activate": true,
-        "targetFolderName": "livewell-wic-theme"
+        "activate": false
       }
     },
     {
@@ -84,8 +55,7 @@
         "path": "wordpress/plugins/wic-demo-content"
       },
       "options": {
-        "activate": true,
-        "targetFolderName": "wic-demo-content"
+        "activate": false
       }
     },
     {
@@ -98,9 +68,54 @@
         "path": "wordpress/plugins/livewell-sales-demo"
       },
       "options": {
-        "activate": true,
-        "targetFolderName": "livewell-sales-demo"
+        "activate": false
       }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/themes/brushart-wic-theme"
+      },
+      "options": {
+        "activate": false
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/themes/livewell-wic-theme"
+      },
+      "options": {
+        "activate": false
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// Playground names folders installed from GitHub after the repository address. Give each\n// plugin and theme its real folder name, so they can find each other.\n$plugins = array( 'wic-training-platform', 'wic-demo-content', 'livewell-sales-demo' );\nforeach ( glob( '/wordpress/wp-content/plugins/*', GLOB_ONLYDIR ) as $dir ) {\n\tforeach ( $plugins as $name ) {\n\t\tif ( basename( $dir ) !== $name && file_exists( $dir . '/' . $name . '.php' ) && ! file_exists( dirname( $dir ) . '/' . $name ) ) {\n\t\t\trename( $dir, dirname( $dir ) . '/' . $name );\n\t\t}\n\t}\n}\n$themes = array( 'brushart-wic' => 'brushart-wic-theme', 'livewell-wic' => 'livewell-wic-theme' );\nforeach ( glob( '/wordpress/wp-content/themes/*', GLOB_ONLYDIR ) as $dir ) {\n\t$css = file_exists( $dir . '/style.css' ) ? file_get_contents( $dir . '/style.css', false, null, 0, 2000 ) : '';\n\tforeach ( $themes as $domain => $name ) {\n\t\tif ( basename( $dir ) !== $name && preg_match( '/Text Domain:\\s*' . preg_quote( $domain, '/' ) . '\\s*$/m', $css ) && ! file_exists( dirname( $dir ) . '/' . $name ) ) {\n\t\t\trename( $dir, dirname( $dir ) . '/' . $name );\n\t\t}\n\t}\n}\n"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "wic-training-platform/wic-training-platform.php"
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "livewell-wic-theme"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "wic-demo-content/wic-demo-content.php"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "livewell-sales-demo/livewell-sales-demo.php"
     },
     {
       "step": "runPHP",
