@@ -42,7 +42,8 @@
         "path": "wordpress/plugins/wic-training-platform"
       },
       "options": {
-        "activate": true
+        "activate": true,
+        "targetFolderName": "wic-training-platform"
       }
     },
     {
@@ -55,7 +56,8 @@
         "path": "wordpress/themes/brushart-wic-theme"
       },
       "options": {
-        "activate": false
+        "activate": false,
+        "targetFolderName": "brushart-wic-theme"
       }
     },
     {
@@ -68,7 +70,8 @@
         "path": "wordpress/themes/livewell-wic-theme"
       },
       "options": {
-        "activate": true
+        "activate": true,
+        "targetFolderName": "livewell-wic-theme"
       }
     },
     {
@@ -81,7 +84,8 @@
         "path": "wordpress/plugins/wic-demo-content"
       },
       "options": {
-        "activate": true
+        "activate": true,
+        "targetFolderName": "wic-demo-content"
       }
     },
     {
@@ -94,7 +98,8 @@
         "path": "wordpress/plugins/livewell-sales-demo"
       },
       "options": {
-        "activate": true
+        "activate": true,
+        "targetFolderName": "livewell-sales-demo"
       }
     },
     {
