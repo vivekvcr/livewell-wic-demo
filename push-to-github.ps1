@@ -4,13 +4,13 @@
 # Run from this folder in PowerShell:
 #   powershell -ExecutionPolicy Bypass -File .\push-to-github.ps1
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 Set-Location -Path $PSScriptRoot
 if (-not (Test-Path .git)) { git init -b main | Out-Null }
 git add -A
-git commit -m "Live Well WIC Training sales demo" 2>$null
-git remote remove origin 2>$null
-git remote add origin https://github.com/vivekvcr/livewell-wic-demo.git
+git commit -m "Live Well WIC Training sales demo"
+if (git remote) { git remote set-url origin https://github.com/vivekvcr/livewell-wic-demo.git } else { git remote add origin https://github.com/vivekvcr/livewell-wic-demo.git }
+git branch -M main
 git push -u origin main
 Write-Host ''
 Write-Host 'Demo link (share this):' -ForegroundColor Green
