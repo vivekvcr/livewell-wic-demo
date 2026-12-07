@@ -1,0 +1,118 @@
+/*
+ * Live Well WIC Training — site chrome on top of the parent theme's theme.css.
+ * Slate #314E63, plum #895577, Live Well pastels; Libre Baskerville + Montserrat.
+ */
+:root {
+	--ba-navy: #314E63;
+	--ba-navy-2: #264A63;
+	--ba-navy-3: #223E51;
+	--ba-red: #895577;
+	--ba-red-dark: #6F4361;
+	--ba-ink: #2F3337;
+	--ba-muted: #5C6670;
+	--ba-line: #E6E1D8;
+	--ba-bg: #F4F1EB;
+	--ba-radius: 16px;
+	--ba-font-heading: "Libre Baskerville", Georgia, serif;
+	--ba-font-body: "Montserrat", "Gotham", Arial, sans-serif;
+	--wic-font-heading: "Libre Baskerville", Georgia, serif;
+	--wic-font-body: "Montserrat", Arial, sans-serif;
+	--lw-peach: #FFD6C2;
+	--lw-sky: #DFF1FD;
+	--lw-butter: #FBF2B7;
+	--lw-sage: #D2E6DD;
+	--lw-blush: #F6DCE7;
+}
+h1, h2, h3, h4 { font-stretch: normal; font-variation-settings: normal; letter-spacing: -.005em; }
+:focus-visible { outline-color: var(--ba-red); }
+
+/* header */
+.lw-header { background: #fff; color: var(--ba-navy); box-shadow: 0 1px 0 var(--ba-line); }
+.lw-header .ba-nav__list a { color: var(--ba-navy); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.lw-header .ba-nav__list a:hover, .lw-header .ba-nav__list a[aria-current="page"] { color: var(--ba-red); }
+.lw-header .ba-nav__list a[aria-current="page"]::after, .lw-header .ba-nav__list a::after { background: var(--ba-red); }
+.lw-header .ba-nav-toggle { color: var(--ba-navy); border-color: var(--ba-line); }
+.lw-header--over { position: absolute; left: 0; right: 0; top: 0; background: transparent; box-shadow: none; color: #fff; }
+.lw-header--over .ba-nav__list a { color: #fff; }
+.lw-header--over .ba-nav__list a:hover { color: var(--lw-peach); }
+.lw-header--over .ba-nav-toggle { color: #fff; border-color: rgba(255, 255, 255, .5); }
+.admin-bar .lw-header--over { top: 32px; }
+.lw-header .ba-header__inner { min-height: 5.5rem; }
+
+.lw-lockup { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; padding: .5rem 0; color: var(--ba-navy); }
+.lw-lockup img { width: 3.6rem; height: auto; display: block; }
+.lw-lockup__text { display: grid; line-height: 1.1; }
+.lw-lockup__text strong { font: 700 1.25rem/1.1 "Libre Baskerville", Georgia, serif; }
+.lw-lockup__text span { font-size: .68rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+.lw-lockup--white { color: #fff; }
+.lw-lockup:hover { color: inherit; }
+
+.ba-btn { border-radius: 999px; font-family: "Montserrat", sans-serif; }
+.lw-btn-plum { background: var(--ba-red); color: #fff !important; border-color: var(--ba-red); }
+.lw-btn-plum:hover { background: var(--ba-red-dark); border-color: var(--ba-red-dark); }
+.lw-btn-slate { background: var(--ba-navy); color: #fff !important; }
+.lw-btn-slate:hover { background: var(--ba-navy-3); }
+
+/* front page */
+.lw-hero { position: relative; isolation: isolate; min-height: min(44rem, 88vh); display: flex; align-items: flex-end; background-size: cover; background-position: center 30%; color: #fff; }
+.lw-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(34, 62, 81, .55) 0%, rgba(34, 62, 81, .2) 35%, rgba(34, 62, 81, .85) 100%); }
+.lw-hero__inner { padding-top: 9rem; padding-bottom: 7rem; text-align: center; display: grid; justify-items: center; }
+.lw-hero__kicker { margin: 0; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--lw-peach); }
+.lw-hero h1 { color: #fff; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); margin: .25rem 0 .75rem; }
+.lw-hero__lede { max-width: 38rem; font-size: 1.15rem; line-height: 1.6; margin: 0 0 1.75rem; }
+.lw-hero__cta { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; margin: 0; }
+
+.lw-tiles-wrap { margin-top: -4.5rem; position: relative; z-index: 2; }
+.lw-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+.lw-tile a { display: grid; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 30px rgba(49, 78, 99, .18); text-decoration: none; transition: transform .2s; }
+.lw-tile a:hover { transform: translateY(-4px); }
+.lw-tile img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; display: block; }
+.lw-tile span { padding: 1rem .75rem; text-align: center; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ba-navy); }
+.lw-tile--peach span { background: var(--lw-peach); }
+.lw-tile--sky span { background: var(--lw-sky); }
+.lw-tile--butter span { background: var(--lw-butter); }
+.lw-tile--sage span { background: var(--lw-sage); }
+
+.lw-lesson { padding: 5rem 0; }
+.lw-lesson__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.lw-lesson__art { position: relative; }
+.lw-lesson__art img { width: 100%; border-radius: 28px 28px 28px 120px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 20px 50px rgba(49, 78, 99, .18); }
+.lw-lesson__badge { position: absolute; right: 1rem; bottom: 1rem; background: #fff; color: var(--ba-navy); font-weight: 800; font-size: .85rem; padding: .55rem .95rem; border-radius: 999px; box-shadow: 0 6px 16px rgba(0, 0, 0, .15); }
+.lw-kicker { margin: 0 0 .5rem; color: var(--ba-red); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; }
+.lw-lesson h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); }
+.lw-checks { list-style: none; margin: 1.25rem 0 1.75rem; padding: 0; display: grid; gap: .6rem; }
+.lw-checks li { position: relative; padding-left: 2.1rem; font-weight: 500; }
+.lw-checks li::before { content: "✓"; position: absolute; left: 0; top: -.05rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--lw-sage); color: var(--ba-navy); font-weight: 800; font-size: .8rem; }
+
+.lw-steps { background: var(--ba-bg); padding: 4.5rem 0 5rem; }
+.lw-steps h2 { text-align: center; margin-bottom: 2rem; }
+.lw-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.lw-steps li { display: grid; gap: .4rem; background: #fff; border-radius: 18px; padding: 1.5rem; box-shadow: 0 1px 2px rgba(49, 78, 99, .06), 0 10px 28px rgba(49, 78, 99, .08); }
+.lw-steps b { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--lw-peach); color: var(--ba-navy); font: 700 1.1rem/1 "Libre Baskerville", Georgia, serif; }
+.lw-steps li:nth-child(2) b { background: var(--lw-sky); }
+.lw-steps li:nth-child(3) b { background: var(--lw-butter); }
+.lw-steps strong { font-size: 1.1rem; color: var(--ba-navy); }
+.lw-steps span { color: var(--ba-muted); }
+
+/* footer */
+.lw-footer { background: var(--ba-navy); }
+.lw-footer__stripe { height: 6px; background: linear-gradient(90deg, var(--lw-peach) 0 25%, var(--lw-sky) 25% 50%, var(--lw-butter) 50% 75%, var(--lw-sage) 75%); }
+.lw-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 2rem; }
+.lw-footer__brand p { max-width: 24rem; opacity: .85; margin-top: .75rem; }
+.lw-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.lw-footer a { color: #fff; }
+.lw-footer .ba-footer__base { border-top-color: rgba(255, 255, 255, .15); }
+
+/* the portal page sits on warm white */
+.is-wic-page .ba-main, .is-wic-page { background: var(--ba-bg); }
+
+@media (max-width: 960px) {
+	.lw-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.lw-lesson__grid, .lw-steps ol, .lw-footer__grid { grid-template-columns: 1fr; }
+	.lw-header .ba-nav { background: #fff; }
+	.lw-header--over .ba-nav { background: var(--ba-navy); }
+}
+@media (max-width: 560px) {
+	.lw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.lw-footer { padding-top: 0 !important; }

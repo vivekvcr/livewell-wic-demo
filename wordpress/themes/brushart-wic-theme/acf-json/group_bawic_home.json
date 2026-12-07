@@ -1,0 +1,693 @@
+{
+    "key": "group_bawic_home",
+    "title": "Home page sections",
+    "fields": [
+        {
+            "key": "field_bawic_home_sections",
+            "label": "Sections",
+            "name": "home_sections",
+            "type": "flexible_content",
+            "instructions": "The home page is built from these sections, top to bottom. Drag to reorder.",
+            "button_label": "Add section",
+            "min": "",
+            "max": "",
+            "layouts": {
+                "layout_bawic_hero": {
+                    "key": "layout_bawic_hero",
+                    "name": "hero",
+                    "label": "Hero",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_hero_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_hero_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_hero_lede",
+                            "label": "Intro",
+                            "name": "lede",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_bawic_hero_buttons",
+                            "label": "Buttons",
+                            "name": "buttons",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add button",
+                            "min": 0,
+                            "max": 3,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bawic_hero_buttons_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1
+                                },
+                                {
+                                    "key": "field_bawic_hero_buttons_link_to",
+                                    "label": "Links to",
+                                    "name": "link_to",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "choices": {
+                                        "portal": "Training portal",
+                                        "register": "Registration",
+                                        "verify": "Verify a certificate",
+                                        "clinics": "Clinic directory",
+                                        "vendor": "Vendor portal",
+                                        "news": "News",
+                                        "url": "Other address"
+                                    },
+                                    "default_value": "portal",
+                                    "return_format": "value"
+                                },
+                                {
+                                    "key": "field_bawic_hero_buttons_url",
+                                    "label": "Address",
+                                    "name": "url",
+                                    "type": "url",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": [
+                                        [
+                                            {
+                                                "field": "field_bawic_hero_buttons_link_to",
+                                                "operator": "==",
+                                                "value": "url"
+                                            }
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "key": "field_bawic_hero_buttons_style",
+                                    "label": "Style",
+                                    "name": "style",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "choices": {
+                                        "red": "Red",
+                                        "ghost": "Outline"
+                                    },
+                                    "default_value": "red",
+                                    "return_format": "value"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_bawic_hero_show_art",
+                            "label": "Show the lesson and certificate illustration",
+                            "name": "show_art",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "ui": 1,
+                            "default_value": 1
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_facts": {
+                    "key": "layout_bawic_facts",
+                    "name": "facts",
+                    "label": "Facts strip",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_facts_items",
+                            "label": "Facts",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add fact",
+                            "min": 1,
+                            "max": 6,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bawic_facts_items_value",
+                                    "label": "Figure",
+                                    "name": "value",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "maxlength": 8
+                                },
+                                {
+                                    "key": "field_bawic_facts_items_label",
+                                    "label": "What it means",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_cards": {
+                    "key": "layout_bawic_cards",
+                    "name": "cards",
+                    "label": "Audience cards",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_cards_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "Small line above the heading.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_cards_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_cards_lede",
+                            "label": "Intro",
+                            "name": "lede",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_bawic_cards_cards",
+                            "label": "Cards",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add card",
+                            "min": 1,
+                            "collapsed": "field_bawic_cards_cards_title",
+                            "sub_fields": [
+                                {
+                                    "key": "field_bawic_cards_cards_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "choices": {
+                                        "user": "User",
+                                        "book": "Book",
+                                        "play": "Play",
+                                        "check": "Check",
+                                        "globe": "Globe",
+                                        "award": "Award",
+                                        "list": "List",
+                                        "chart": "Chart",
+                                        "pen": "Pen",
+                                        "people": "People",
+                                        "folder": "Folder",
+                                        "refresh": "Refresh",
+                                        "store": "Store",
+                                        "layers": "Layers",
+                                        "access": "Access",
+                                        "export": "Export",
+                                        "shield": "Shield"
+                                    },
+                                    "default_value": "user",
+                                    "return_format": "value"
+                                },
+                                {
+                                    "key": "field_bawic_cards_cards_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1
+                                },
+                                {
+                                    "key": "field_bawic_cards_cards_items",
+                                    "label": "Points",
+                                    "name": "items",
+                                    "type": "repeater",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "layout": "table",
+                                    "button_label": "Add point",
+                                    "min": 0,
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_bawic_cards_cards_items_text",
+                                            "label": "Point",
+                                            "name": "text",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 1
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_features": {
+                    "key": "layout_bawic_features",
+                    "name": "features",
+                    "label": "Feature grid",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_features_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "Small line above the heading.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_features_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_features_lede",
+                            "label": "Intro",
+                            "name": "lede",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_bawic_features_tone",
+                            "label": "Background",
+                            "name": "tone",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "choices": {
+                                "soft": "Soft grey",
+                                "plain": "White"
+                            },
+                            "default_value": "soft",
+                            "return_format": "value"
+                        },
+                        {
+                            "key": "field_bawic_features_items",
+                            "label": "Features",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add feature",
+                            "min": 1,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bawic_features_items_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "choices": {
+                                        "user": "User",
+                                        "book": "Book",
+                                        "play": "Play",
+                                        "check": "Check",
+                                        "globe": "Globe",
+                                        "award": "Award",
+                                        "list": "List",
+                                        "chart": "Chart",
+                                        "pen": "Pen",
+                                        "people": "People",
+                                        "folder": "Folder",
+                                        "refresh": "Refresh",
+                                        "store": "Store",
+                                        "layers": "Layers",
+                                        "access": "Access",
+                                        "export": "Export",
+                                        "shield": "Shield"
+                                    },
+                                    "default_value": "check",
+                                    "return_format": "value"
+                                },
+                                {
+                                    "key": "field_bawic_features_items_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1
+                                },
+                                {
+                                    "key": "field_bawic_features_items_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_steps": {
+                    "key": "layout_bawic_steps",
+                    "name": "steps",
+                    "label": "Numbered steps",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_steps_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "Small line above the heading.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_steps_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_steps_steps",
+                            "label": "Steps",
+                            "name": "steps",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add step",
+                            "min": 1,
+                            "max": 6,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bawic_steps_steps_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1
+                                },
+                                {
+                                    "key": "field_bawic_steps_steps_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 2,
+                                    "new_lines": ""
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_numbers": {
+                    "key": "layout_bawic_numbers",
+                    "name": "numbers",
+                    "label": "Live numbers",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_numbers_about",
+                            "label": "",
+                            "name": "about",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "message": "Counts are read from the training records each time the page loads: published courses, active staff accounts, completions and certificates. The section hides itself while every count is zero."
+                        },
+                        {
+                            "key": "field_bawic_numbers_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "Small line above the heading.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_numbers_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_numbers_note",
+                            "label": "Note under the numbers",
+                            "name": "note",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_news": {
+                    "key": "layout_bawic_news",
+                    "name": "news",
+                    "label": "Latest news",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_news_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "Small line above the heading.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_news_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_news_count",
+                            "label": "How many items",
+                            "name": "count",
+                            "type": "number",
+                            "instructions": "",
+                            "required": 0,
+                            "default_value": 3,
+                            "min": 1,
+                            "max": 6
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_cta": {
+                    "key": "layout_bawic_cta",
+                    "name": "cta",
+                    "label": "Call to action",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_cta_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_cta_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_bawic_cta_buttons",
+                            "label": "Buttons",
+                            "name": "buttons",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add button",
+                            "min": 0,
+                            "max": 3,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bawic_cta_buttons_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1
+                                },
+                                {
+                                    "key": "field_bawic_cta_buttons_link_to",
+                                    "label": "Links to",
+                                    "name": "link_to",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "choices": {
+                                        "portal": "Training portal",
+                                        "register": "Registration",
+                                        "verify": "Verify a certificate",
+                                        "clinics": "Clinic directory",
+                                        "vendor": "Vendor portal",
+                                        "news": "News",
+                                        "url": "Other address"
+                                    },
+                                    "default_value": "portal",
+                                    "return_format": "value"
+                                },
+                                {
+                                    "key": "field_bawic_cta_buttons_url",
+                                    "label": "Address",
+                                    "name": "url",
+                                    "type": "url",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": [
+                                        [
+                                            {
+                                                "field": "field_bawic_cta_buttons_link_to",
+                                                "operator": "==",
+                                                "value": "url"
+                                            }
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "key": "field_bawic_cta_buttons_style",
+                                    "label": "Style",
+                                    "name": "style",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "choices": {
+                                        "white": "White",
+                                        "ghost": "Outline"
+                                    },
+                                    "default_value": "white",
+                                    "return_format": "value"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bawic_text": {
+                    "key": "layout_bawic_text",
+                    "name": "text",
+                    "label": "Text block",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bawic_text_kicker",
+                            "label": "Kicker",
+                            "name": "kicker",
+                            "type": "text",
+                            "instructions": "Small line above the heading.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_bawic_text_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_bawic_text_body",
+                            "label": "Text",
+                            "name": "body",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "tabs": "all",
+                            "toolbar": "basic",
+                            "media_upload": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "featured_image"
+    ],
+    "active": true,
+    "description": "Home page content (brushart-wic-theme).",
+    "show_in_rest": 0,
+    "modified": 1790000000
+}

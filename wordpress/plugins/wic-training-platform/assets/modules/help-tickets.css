@@ -1,0 +1,12 @@
+/*
+ * Help area: the report-a-problem form and the reply thread. Colours come from the portal tokens.
+ */
+
+.wic-help-form { max-width: 42rem; }
+.wic-help-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0; }
+.wic-help-thread { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 0.75rem; max-width: 48rem; }
+.wic-help-msg { background: var(--wic-surface, #fff); border: 1px solid var(--wic-line, #dfe3e8); border-radius: var(--wic-radius, 8px); padding: 0.9rem 1.1rem; }
+.wic-help-msg.is-staff { border-left: 4px solid var(--wic-primary, #1d4f91); }
+.wic-help-msg .wic-meta { margin: 0 0 0.4rem; }
+.wic-help-msg p:last-child { margin-bottom: 0; }
+.wic-stat.is-current { outline: 2px solid var(--wic-primary, #1d4f91); outline-offset: 2px; }

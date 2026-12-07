@@ -1,0 +1,40 @@
+{
+    "key": "group_bawic_page",
+    "title": "Page intro",
+    "fields": [
+        {
+            "key": "field_bawic_page_page_lede",
+            "label": "Intro under the title",
+            "name": "page_lede",
+            "type": "textarea",
+            "instructions": "One or two sentences shown under the page title. Not shown on training portal pages.",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            },
+            {
+                "param": "page_type",
+                "operator": "!=",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Intro line for ordinary pages (brushart-wic-theme).",
+    "show_in_rest": 0,
+    "modified": 1790000000
+}

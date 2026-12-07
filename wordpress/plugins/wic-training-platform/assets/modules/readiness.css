@@ -1,0 +1,4 @@
+/* Ready for the job, and supervisor sign-off controls. */
+.wic-ready-list { margin: 0; padding-left: 1.1rem; }
+.wic-ready-list li { margin: .1rem 0; }
+.wic-signoff-form input[type="text"] { max-width: 12rem; }

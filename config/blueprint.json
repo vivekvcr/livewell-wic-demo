@@ -1,0 +1,105 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Live Well WIC Training — sales demo",
+    "description": "Simplified, Live Well-branded learner portal with the example Prenatal Nutrition lesson. Opens signed in as a sample learner; every visitor gets a private copy in their own browser.",
+    "author": "Brush Art"
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "permalink_structure": "/%postname%/",
+        "blogname": "Live Well WIC Training",
+        "blogdescription": "WIC staff training"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "secure-custom-fields"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/plugins/wic-training-platform"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/themes/brushart-wic-theme"
+      },
+      "options": {
+        "activate": false
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/themes/livewell-wic-theme"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/plugins/wic-demo-content"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vivekvcr/livewell-wic-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/plugins/livewell-sales-demo"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\nupdate_option( 'blog_public', 0 );\n$front = get_page_by_path( 'home' );\n$front = $front ? $front->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Home', 'post_name' => 'home' ) );\nupdate_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $front );\ndelete_option( 'wic_demo_seed_pending' );\nwp_set_current_user( 1 );\nif ( class_exists( 'WIC_Demo_Seeder' ) ) { WIC_Demo_Seeder::seed(); }\ndelete_option( 'lwsd_seed_pending' );\nif ( class_exists( 'LWSD_Lesson' ) ) { LWSD_Lesson::seed(); }\n$state = get_option( 'wic_demo_state' );\n$learner = is_array( $state ) && ! empty( $state['personas']['staff'] ) ? (int) $state['personas']['staff'] : 0;\nif ( $learner ) { update_option( 'lwsd_demo_autologin', $learner ); }\nflush_rewrite_rules();\n"
+    }
+  ]
+}

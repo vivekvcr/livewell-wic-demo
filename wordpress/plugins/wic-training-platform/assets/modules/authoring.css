@@ -1,0 +1,37 @@
+/* Portal authoring: module panels, slide rows and the slide editor. Base form, panel and FAQ styles live in portal.css. */
+.wic-module { margin-bottom: 1.25rem; }
+.wic-module__title { margin: 0; font-size: 1.05rem; }
+.wic-module details { margin: 0.5rem 0; }
+.wic-module-form { margin: 0.5rem 0; }
+.wic-slides { list-style: none; counter-reset: wic-slide; margin: 0.75rem 0; padding: 0; border: 1px solid var(--wic-line); border-radius: var(--wic-radius-sm, 8px); background: var(--wic-surface); }
+.wic-slide-row { counter-increment: wic-slide; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--wic-line); }
+.wic-slide-row::before { content: counter(wic-slide); flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--wic-soft); color: var(--wic-primary); font-weight: 700; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; }
+.wic-slide-row:last-child { border-bottom: 0; }
+.wic-slide-row:hover { background: var(--wic-softer, #f7f8fa); }
+.wic-slide-row__title { flex: 1 1 12rem; display: inline-flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
+.wic-row .wic-field input, .wic-row .wic-field textarea { width: 100%; }
+.wic-slide-editor .wic-panel + .wic-panel { margin-top: 1rem; }
+[data-qshow][hidden] { display: none; }
+@media (max-width: 600px) {
+	.wic-slide-row { align-items: flex-start; }
+}
+/* Update offers: one item per changed shared slide, with a word-level diff. */
+.wic-update__list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.9rem; }
+.wic-update__item { border: 1px solid var(--wic-line); border-radius: var(--wic-radius-sm, 8px); padding: 0.75rem 0.9rem; background: var(--wic-surface); }
+.wic-update__item.is-conflict { border-left: 4px solid var(--wic-warn, #8a5a00); }
+.wic-update__title { margin: 0 0 0.5rem; font-size: 1rem; }
+.wic-update__item details { margin: 0.4rem 0; }
+.wic-update__item summary { cursor: pointer; font-weight: 600; }
+.wic-update__choice { border: 0; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.wic-update__confirm { flex-basis: 100%; font-weight: 600; }
+.wic-diff { margin: 0.5rem 0; display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: 0.35rem 0.9rem; }
+.wic-diff dt { font-weight: 600; }
+.wic-diff dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Colour is not the only cue: removed text is struck through, added text underlined, and both carry hidden labels. */
+.wic-diff__del { background: #fde8e8; color: #8b1c1c; text-decoration: line-through; text-decoration-thickness: 2px; }
+.wic-diff__ins { background: #e3f5e8; color: #14532d; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.wic-diff__same { color: var(--wic-muted, #4b5563); }
+.wic-narration-shared { margin: 0.4rem 0 0; }
+@media (max-width: 600px) {
+	.wic-diff { grid-template-columns: 1fr; }
+}

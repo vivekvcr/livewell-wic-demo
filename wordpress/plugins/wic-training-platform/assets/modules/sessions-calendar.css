@@ -1,0 +1,30 @@
+/*
+ * Sessions month calendar (#18). The grid is a real table; on narrow screens it is hidden
+ * and the month's sessions, listed below it as cards, are what people use instead.
+ */
+
+.wic-seg { display: inline-flex; gap: 0.35rem; }
+.wic-seg .is-current { background: var(--wic-primary, #112337); color: #fff; border-color: var(--wic-primary, #112337); }
+.wic-cal-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+.wic-cal { table-layout: fixed; width: 100%; }
+.wic-cal caption { text-align: left; font-weight: 700; font-size: 1.1rem; padding: 0 0 0.5rem; }
+.wic-cal th { text-align: center; }
+.wic-cal th abbr { text-decoration: none; }
+.wic-cal td { vertical-align: top; height: 6.5rem; padding: 0.35rem 0.4rem; border: 1px solid var(--wic-line, #dfe3e8); }
+.wic-cal td.is-out { background: var(--wic-softer, #f7f8fa); }
+.wic-cal td.is-today { box-shadow: inset 0 0 0 2px var(--wic-accent, #1d6fb8); }
+.wic-cal td.is-today .wic-cal__n { font-weight: 700; }
+.wic-cal__n { display: block; font-size: 0.85rem; color: var(--wic-muted, #5b6573); }
+.wic-cal__list { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.wic-cal__list li { font-size: 0.8rem; line-height: 1.3; }
+.wic-cal__list a { display: block; padding: 0.2rem 0.3rem; border-radius: 4px; background: var(--wic-soft, #f2f3f5); text-decoration: none; overflow-wrap: anywhere; }
+.wic-cal__list a:hover, .wic-cal__list a:focus { text-decoration: underline; }
+.wic-cal__t { font-weight: 700; }
+.wic-cal__list .wic-badge { margin-top: 0.15rem; font-size: 0.7rem; }
+
+.wic-cal-feed input[type="text"] { width: 100%; font-family: monospace; font-size: 0.85rem; }
+
+@media (max-width: 720px) {
+	.wic-cal-wrap, .wic-cal-nav + .wic-cal-wrap { display: none; }
+}

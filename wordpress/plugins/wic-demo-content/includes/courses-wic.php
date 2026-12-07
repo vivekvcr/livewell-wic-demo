@@ -1,0 +1,1032 @@
+<?php
+/**
+ * WIC-topic sample courses, paraphrased from public USDA and state WIC web pages.
+ *
+ * Same array format as courses.php / courses-more.php. Every course ends its content
+ * module with a "Sources" slide listing the public pages it was drawn from. Nothing here
+ * is agency-approved policy: rules that differ by state are described as "your state
+ * agency sets…", and no dollar amounts, income limits or quotes are reproduced.
+ *
+ * Course keys are prefixed wic_ and slide keys use their own prefixes (wb_, wf_, we_,
+ * wbf_, wcr_, wv_, wva_) so nothing clashes with the other course files.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$wic_src_note    = '<p class="wic-source-note"><strong>Paraphrased from public USDA and WIC sources</strong> listed at the end of this course. Where your state agency\'s policy differs, follow the agency policy.</p>';
+$wic_src_note_es = '<p class="wic-source-note"><strong>Información parafraseada de fuentes públicas del USDA y de WIC</strong> que se indican al final de este curso. Si la política de su agencia estatal es distinta, siga la política de la agencia.</p>';
+$wic_src_excerpt = 'Paraphrased from public USDA and WIC sources listed at the end of the course. ';
+
+// Builds the closing "Sources" slide body from (title, url) pairs.
+$wic_sources_html = function ( $items ) {
+	$li = '';
+	foreach ( $items as $it ) {
+		$li .= '<li><a href="' . $it[1] . '" target="_blank" rel="noopener">' . $it[0] . '</a><br><small>' . $it[1] . '</small></li>';
+	}
+	return '<p>This course paraphrases the public pages below. Wording is our own; check each page for the current version, and follow your state agency where its rules differ.</p><ul>' . $li . '</ul>';
+};
+
+$wic_sources_script = 'This course was paraphrased from the public sources listed on screen. Program details change, and many are set by each state, so check your state agency\'s current policy before you rely on anything in this course.';
+
+// Public source pages (titles as published; fetched September 2026).
+$wic_src = array(
+	'about'     => array( 'About WIC — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/partner/about' ),
+	'elig'      => array( 'WIC Eligibility — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/eligibility' ),
+	'benefits'  => array( 'WIC Benefits — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/benefits' ),
+	'food'      => array( 'WIC Food Packages — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/food-packages' ),
+	'retail'    => array( 'WIC and Retail Grocery Stores — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/partner/retailer' ),
+	'ebt'       => array( 'WIC Electronic Benefits Transfer (EBT) and Management Information Systems (MIS) Resources — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/ebt' ),
+	'bf'        => array( 'Breastfeeding Is a Priority in the WIC Program — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/wic/breastfeeding' ),
+	'bfsite'    => array( 'WIC Breastfeeding Support (homepage) — USDA', 'https://wicbreastfeeding.fna.usda.gov/' ),
+	'peer'      => array( 'WIC Breastfeeding Model Components for Peer Counseling — WIC Works Resource System', 'https://wicworks.fna.usda.gov/topic/breastfeeding/wic-breastfeeding-model-components-peer-counseling' ),
+	'nds'       => array( 'FNA Nondiscrimination Statements (NDS) — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/civil-rights/nds' ),
+	'cr'        => array( 'Civil Rights — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/civil-rights' ),
+	'cr113'     => array( 'Modifying the FNS Instruction 113-1: Civil Rights Compliance and Enforcement (CRD 01-2026) — USDA Food and Nutrition Administration', 'https://www.fna.usda.gov/cr/compliance-enforcement' ),
+	'mncr'      => array( 'WIC Civil Rights Resources — Minnesota Department of Health', 'https://www.health.state.mn.us/people/wic/localagency/civilrights.html' ),
+	'vena'      => array( 'Value Enhanced Nutrition Assessment in WIC (VENA) — WIC Works Resource System', 'https://wicworks.fna.usda.gov/topic/vena/value-enhanced-nutrition-assessment-wic-vena' ),
+	'venag'     => array( 'VENA Guidance — WIC Works Resource System', 'https://wicworks.fna.usda.gov/topic/vena/value-enhanced-nutrition-assessment-guidance' ),
+	'venapdf'   => array( 'VENA: Value Enhanced Nutrition Assessment in WIC, Updated Guidance (PDF) — USDA', 'https://wicworks.fna.usda.gov/sites/default/files/media/document/VENA_updated_guidance_2025.pdf' ),
+	'de'        => array( 'Women, Infants and Children (WIC) — Delaware Health and Social Services, Division of Public Health', 'https://dhss.delaware.gov/dph/homepage/about/sections/imimep/imhome/dhmic/wic/wic-summary/' ),
+	'nwa'       => array( 'WIC Program Overview and History — National WIC Association', 'https://www.nwica.org/overview-and-history' ),
+	'txcard'    => array( 'Texas WIC Card — Texas WIC', 'https://texaswic.org/wic-foods-and-recipes/texas-wic-card' ),
+	'txshop'    => array( 'WIC Shopping — Texas WIC', 'https://www.texaswic.org/wic-foods-and-recipes/wic-shopping' ),
+	'mnreq'     => array( 'WIC Vendor Program Requirements List (PDF, updated April 2021) — Minnesota Department of Health', 'https://www.health.state.mn.us/docs/people/wic/vendor/appinfo/requirements.pdf' ),
+	'mnfaq'     => array( 'WIC Checkout Questions — Minnesota Department of Health', 'https://www.health.state.mn.us/people/wic/vendor/faqs.html' ),
+	'mnvendors' => array( 'WIC Vendors — Minnesota Department of Health', 'https://www.health.state.mn.us/people/wic/vendor/index.html' ),
+);
+
+return array(
+
+	/* ------------------------------------------------------------------ */
+	'wic_basics'         => array(
+		'title'    => 'WIC Basics: Who WIC Serves and How It Works',
+		'excerpt'  => $wic_src_excerpt . 'Who WIC is for, what it provides, how people qualify, and how the program runs from USDA down to the local clinic.',
+		'required' => true,
+		'groups'   => array( 'staff', 'intern' ),
+		'due_days' => 21,
+		'credit'   => array( 'Orientation', 0.75 ),
+		'validity' => 0,
+		'modules'  => array(
+			array(
+				'title'  => 'How WIC works',
+				'slides' => array(
+					array(
+						'key'     => 'wb_intro',
+						'image'   => 'team.svg',
+						'alt'     => 'Illustration of four colleagues standing together behind a table with a check mark above them.',
+						'title'   => 'What WIC is',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>WIC — the Special Supplemental Nutrition Program for Women, Infants, and Children — is a federal nutrition program. It supports families during pregnancy, after a baby arrives and through the early childhood years.</p><p>This course gives you the big picture: who WIC serves, what it offers, how people qualify and who runs what. Your state agency\'s policy manual holds the rules you actually follow.</p>',
+						'script'  => 'WIC, the Special Supplemental Nutrition Program for Women, Infants, and Children, is a federal nutrition program. It supports families during pregnancy, after a baby arrives, and through the early childhood years. This course gives you the big picture: who WIC serves, what it offers, how people qualify, and who runs what. Your state agency\'s policy manual holds the rules you actually follow day to day.',
+						'seconds' => 45,
+						'es'      => array(
+							'title'  => 'Qué es WIC',
+							'html'   => $wic_src_note_es . '<p>WIC —el Programa Especial de Nutrición Suplementaria para Mujeres, Infantes y Niños— es un programa federal de nutrición. Apoya a las familias durante el embarazo, después de la llegada del bebé y durante los primeros años de la infancia.</p><p>Este curso le ofrece una visión general: a quién atiende WIC, qué ofrece, cómo se califica y quién se encarga de cada cosa. El manual de políticas de su agencia estatal contiene las reglas que usted sigue en su trabajo.</p>',
+							'script' => 'WIC, el Programa Especial de Nutrición Suplementaria para Mujeres, Infantes y Niños, es un programa federal de nutrición. Apoya a las familias durante el embarazo, después de la llegada del bebé y durante los primeros años de la infancia. Este curso le ofrece una visión general: a quién atiende WIC, qué ofrece, cómo se califica y quién se encarga de cada cosa. El manual de políticas de su agencia estatal contiene las reglas que usted sigue en su trabajo diario.',
+						),
+					),
+					array(
+						'key'     => 'wb_who',
+						'title'   => 'Who WIC serves',
+						'layout'  => 'text',
+						'html'    => '<p>WIC serves five groups of people, often called participant categories. Select each one to see how long it lasts.</p><p>A parent, step-parent, guardian or foster parent can apply on behalf of a child who qualifies.</p>',
+						'script'  => 'WIC serves five groups of people, often called participant categories: pregnant women, breastfeeding women, women in the months after a pregnancy who are not breastfeeding, infants, and young children. Each category lasts for a set time. Select each one to see how long. A parent, step-parent, guardian or foster parent can apply for a child who qualifies.',
+						'seconds' => 55,
+						'layers'  => array(
+							array( 'label' => 'Pregnant women', 'content' => 'Eligible throughout the pregnancy.' ),
+							array( 'label' => 'Breastfeeding women', 'content' => 'Eligible up to the baby\'s first birthday.' ),
+							array( 'label' => 'Postpartum women who are not breastfeeding', 'content' => 'Eligible for up to six months after the end of the pregnancy.' ),
+							array( 'label' => 'Infants', 'content' => 'Babies in their first year.' ),
+							array( 'label' => 'Children', 'content' => 'Eligible up to their fifth birthday.' ),
+						),
+					),
+					array(
+						'key'     => 'wb_benefits',
+						'title'   => 'What WIC provides',
+						'layout'  => 'callout',
+						'html'    => '<p>WIC offers four kinds of support, all at no cost to the family:</p><ul><li><strong>Healthy foods</strong> — bought with a WIC card that works much like a debit card at WIC-approved grocery stores and farmers\' markets.</li><li><strong>Nutrition education</strong> — one-to-one, tailored help such as shopping tips, meal ideas for young children and support with food allergies.</li><li><strong>Breastfeeding support</strong> — tips, resources and trained breastfeeding staff.</li><li><strong>Referrals</strong> — connections to health care, mental health services, food banks and other community help.</li></ul>',
+						'script'  => 'WIC offers four kinds of support, all at no cost to the family. Healthy foods, bought with a WIC card that works much like a debit card at approved stores and farmers\' markets. Nutrition education that is tailored to each family. Breastfeeding support from trained staff. And referrals to health care, mental health services, food banks and other community help.',
+						'seconds' => 55,
+						'es'      => array(
+							'title'  => 'Lo que ofrece WIC',
+							'html'   => '<p>WIC ofrece cuatro tipos de apoyo, todos sin costo para la familia:</p><ul><li><strong>Alimentos saludables</strong>: se compran con una tarjeta de WIC que funciona de forma parecida a una tarjeta de débito en tiendas de comestibles y mercados de agricultores aprobados por WIC.</li><li><strong>Educación sobre nutrición</strong>: ayuda personalizada, como consejos para hacer las compras, ideas de comidas para niños pequeños y apoyo con alergias alimentarias.</li><li><strong>Apoyo para la lactancia</strong>: consejos, recursos y personal capacitado en lactancia.</li><li><strong>Referidos</strong>: conexión con servicios de salud, salud mental, bancos de alimentos y otros recursos de la comunidad.</li></ul>',
+							'script' => 'WIC ofrece cuatro tipos de apoyo, todos sin costo para la familia. Alimentos saludables, que se compran con una tarjeta de WIC que funciona de forma parecida a una tarjeta de débito en tiendas y mercados de agricultores aprobados. Educación sobre nutrición adaptada a cada familia. Apoyo para la lactancia por parte de personal capacitado. Y referidos a servicios de salud, salud mental, bancos de alimentos y otros recursos de la comunidad.',
+						),
+					),
+					array(
+						'key'     => 'wb_elig',
+						'title'   => 'How people qualify',
+						'layout'  => 'text',
+						'html'    => '<p>To take part, an applicant generally has to meet four requirements. Select each one. Your state agency sets the exact procedures and documents it asks for.</p>',
+						'script'  => 'To take part in WIC, an applicant generally has to meet four requirements: they must fit one of the participant categories, apply where they live, meet the income rules, and have a nutrition assessment with WIC staff. Select each requirement to learn more. Your state agency sets the exact procedures and the documents it asks for.',
+						'seconds' => 60,
+						'layers'  => array(
+							array( 'label' => 'Category', 'content' => 'The applicant must be in one of the five participant categories: pregnant, breastfeeding, postpartum, an infant, or a child under five.' ),
+							array( 'label' => 'Where they live', 'content' => 'People apply through the WIC agency that serves their area. State agencies set their own residency rules — Delaware, for example, asks applicants to be Delaware residents.' ),
+							array( 'label' => 'Income', 'content' => 'Household income must be at or below the WIC income limits, which are published each year; the National WIC Association describes the limit as 185 percent of the U.S. poverty guidelines. People who already receive Medicaid, SNAP or TANF may already meet the income requirement. Your state agency publishes the income table it uses and the rules on what counts as income.' ),
+							array( 'label' => 'Nutrition assessment', 'content' => 'Every applicant has a free, simple health and nutrition check with WIC staff before enrolling. It identifies nutrition risk, such as medical risks like anemia or being underweight, or diet-based risks, and helps staff personalize the family\'s benefits and services.' ),
+						),
+					),
+					array(
+						'key'     => 'wb_run',
+						'image'   => 'map-pin.svg',
+						'alt'     => 'Illustration of a folded map with a large location pin marking a meeting point.',
+						'title'   => 'Who runs WIC',
+						'layout'  => 'text',
+						'html'    => '<p>WIC is a federal grant program, not an entitlement. Congress provides a set amount of funding each year, so there is no guarantee of funding for every eligible person.</p><p>USDA runs WIC at the federal level. The program is delivered through WIC state agencies — state health departments, Indian Tribal Organizations, the District of Columbia and U.S. territories. In Delaware, for example, the Division of Public Health runs the state program. Local agencies and clinics serve families directly, and state-authorized grocery stores supply the foods.</p>',
+						'script'  => 'WIC is a federal grant program, not an entitlement. Congress provides a set amount of funding each year. USDA runs the program at the federal level, and WIC state agencies deliver it: state health departments, Indian Tribal Organizations, the District of Columbia and the territories. Local agencies and clinics serve families directly, and authorized grocery stores supply the foods.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wb_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['about'], $wic_src['elig'], $wic_src['benefits'], $wic_src['de'], $wic_src['nwa'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'wb_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. Up to what age can a child take part in WIC?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'Up to what age can a child take part in WIC?',
+							'options'          => array(
+								array( 'text' => 'Up to their fifth birthday', 'correct' => true ),
+								array( 'text' => 'Up to their first birthday', 'feedback' => 'The first birthday is the limit for the breastfeeding category. Children can take part up to their fifth birthday.' ),
+								array( 'text' => 'Up to their eighteenth birthday', 'feedback' => 'WIC focuses on the early years. Children can take part up to their fifth birthday.' ),
+							),
+							'feedback_correct' => 'Right — the child category runs up to the fifth birthday.',
+							'explain'          => 'wb_who',
+						),
+					),
+					array(
+						'key'    => 'wb_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: an applicant who already receives Medicaid, SNAP or TANF may already meet the WIC income requirement.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: an applicant who already receives Medicaid, SNAP or TANF may already meet the WIC income requirement.',
+							'answer'             => true,
+							'feedback_correct'   => 'Correct. Taking part in one of these programs can show income eligibility — the other requirements still apply.',
+							'feedback_incorrect' => 'It is true. People in Medicaid, SNAP or TANF may already be income eligible, though the other WIC requirements still apply.',
+							'explain'            => 'wb_elig',
+						),
+					),
+					array(
+						'key'    => 'wb_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. Which statement best describes how WIC is funded?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'Which statement best describes how WIC is funded?',
+							'options'          => array(
+								array( 'text' => 'A federal grant program with a set amount of funding each year', 'correct' => true ),
+								array( 'text' => 'An entitlement that must fund every eligible person', 'feedback' => 'WIC is not an entitlement. Congress provides a set amount of funding each year.' ),
+								array( 'text' => 'Paid for entirely by each local clinic', 'feedback' => 'Local clinics deliver services, but WIC is a federally funded grant program.' ),
+							),
+							'feedback_correct' => 'Right — WIC is a federal grant program, not an entitlement.',
+							'explain'          => 'wb_run',
+						),
+					),
+				),
+			),
+		),
+	),
+
+	/* ------------------------------------------------------------------ */
+	'wic_food_packages'  => array(
+		'title'    => 'WIC Food Packages and the Authorized Food List',
+		'excerpt'  => $wic_src_excerpt . 'What WIC food packages are, how your state\'s authorized food list turns them into real brands and sizes, and how to help families shop.',
+		'required' => false,
+		'groups'   => array(),
+		'due_days' => 45,
+		'credit'   => array( 'Continuing education', 0.75 ),
+		'validity' => 0,
+		'modules'  => array(
+			array(
+				'title'  => 'Food packages and food lists',
+				'slides' => array(
+					array(
+						'key'     => 'wf_intro',
+						'image'   => 'checklist.svg',
+						'alt'     => 'Illustration of a clipboard checklist with three items ticked and a pen beside it.',
+						'title'   => 'About this course',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>Every WIC participant receives a monthly food benefit matched to their stage of life. This course explains what the food packages are, how your state\'s authorized food list turns them into real brands and package sizes, and how you can help families shop with confidence.</p>',
+						'script'  => 'Every WIC participant receives a monthly food benefit matched to their stage of life. In this course you will learn what the food packages are, how your state\'s authorized food list turns them into real brands and package sizes on the shelf, and how you can help families shop with confidence.',
+						'seconds' => 40,
+					),
+					array(
+						'key'     => 'wf_what',
+						'title'   => 'What a food package is',
+						'layout'  => 'text',
+						'html'    => '<p>WIC food packages provide <strong>supplemental</strong> foods: they add foods chosen for the nutritional needs of pregnant, breastfeeding and postpartum participants, infants and young children.</p><p>USDA defines seven science-based food packages for different life stages. Each month the participant receives the benefit for their package and uses their WIC EBT card to buy the foods.</p><p>Packages can also be tailored. USDA\'s VENA guidance gives the example of removing eggs from a package when an egg allergy is identified.</p>',
+						'script'  => 'WIC food packages provide supplemental foods, chosen for the nutritional needs of pregnant, breastfeeding and postpartum participants, infants and young children. USDA defines seven food packages for different life stages. Each month the participant receives the benefit for their package and buys the foods with their WIC card. Packages can also be tailored, for example by removing eggs for someone with an egg allergy.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'wf_foods',
+						'title'   => 'The main food groups',
+						'layout'  => 'text',
+						'html'    => '<p>WIC foods fall into a handful of groups. Select each one. Exactly which foods and amounts a participant gets depends on their food package.</p>',
+						'script'  => 'WIC foods fall into a handful of groups: fruits and vegetables, milk and dairy foods, whole grains, protein foods, and foods for infants. Select each group to see examples. Exactly which foods and amounts a participant receives depends on their food package and your state\'s food list.',
+						'seconds' => 55,
+						'layers'  => array(
+							array( 'label' => 'Fruits and vegetables', 'content' => 'Bought with the cash-value benefit, a set dollar amount for fruits and vegetables that is part of each child and adult package.' ),
+							array( 'label' => 'Milk and dairy', 'content' => 'Milk, including lactose-free milk, along with options such as cheese and yogurt, and plant-based alternatives where the state authorizes them.' ),
+							array( 'label' => 'Whole grains and cereal', 'content' => 'Breakfast cereals, whole wheat and whole grain bread, brown rice, oats, tortillas and other whole-grain options.' ),
+							array( 'label' => 'Protein foods', 'content' => 'Eggs, beans and other legumes, peanut butter and canned fish.' ),
+							array( 'label' => 'Infant foods', 'content' => 'Infant formula for babies who need it, infant cereal, and baby food fruits, vegetables and — in some packages — meats.' ),
+						),
+					),
+					array(
+						'key'     => 'wf_list',
+						'title'   => 'The authorized food list',
+						'layout'  => 'callout',
+						'html'    => '<p>Federal rules set out the <em>kinds</em> of foods WIC allows. Each <strong>state agency</strong> then decides which brands and package sizes are acceptable in that state, making sure a package size — or a combination of sizes — lets families receive their full monthly amount.</p><p>The result is your state\'s authorized food list, often called the approved product list (APL), and the shopping guide families use. Your state\'s current list is the only one that applies to your families.</p>',
+						'script'  => 'Federal rules set out the kinds of foods WIC allows. Each state agency then decides which brands and package sizes are acceptable in that state, while making sure families can still receive their full monthly amount. The result is your state\'s authorized food list, often called the approved product list, and the shopping guide families use. Your state\'s current list is the one that applies.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wf_2024',
+						'title'   => 'The 2024 food package update',
+						'layout'  => 'text',
+						'html'    => '<p>In 2024 USDA announced final changes to the food packages to match the latest Dietary Guidelines and recommendations from the National Academies (NASEM). Highlights include:</p><ul><li>A larger cash-value benefit for fruits and vegetables, which can now include fresh herbs.</li><li>States must authorize at least one other form of fruits and vegetables — frozen, canned or dried — as well as fresh.</li><li>Less juice, with a new option to take a fruit and vegetable benefit instead.</li><li>Lactose-free milk must be authorized, and plant-based yogurts and cheeses can be offered.</li><li>Canned fish for children, and a wider range of whole grains.</li></ul><p>USDA is supporting state agencies as they put the changes in place, so check your state\'s food list for what applies today.</p>',
+						'script'  => 'In 2024, USDA announced final changes to the food packages to match the latest Dietary Guidelines. Highlights include a larger fruit and vegetable benefit that now covers fresh herbs, more forms of fruits and vegetables, less juice, required lactose-free milk, plant-based yogurt and cheese options, canned fish for children, and more whole grains. Check your state\'s food list for what applies today.',
+						'seconds' => 70,
+					),
+					array(
+						'key'     => 'wf_help',
+						'image'   => 'store-counter.svg',
+						'alt'     => 'Illustration of a store counter with a striped awning, shelves of goods and a cashier at the register.',
+						'title'   => 'Helping families shop',
+						'layout'  => 'text',
+						'html'    => '<p>Families shop more confidently when they know three things: what is left on their benefits, which brands and sizes qualify, and what to do when something does not scan.</p><p>Texas WIC, for example, groups its foods three ways: some are marked with a WIC shelf sticker, some must be one of the listed brands, and for others any brand in an allowed size works. If an item does not scan, families can check their benefits and the shopping guide, then pay for it another way or put it back.</p>',
+						'script'  => 'Families shop more confidently when they know what is left on their benefits, which brands and sizes qualify, and what to do when something does not scan. Texas WIC, for example, marks some foods with a shelf sticker, lists approved brands for others, and allows any brand for the rest. If an item does not scan, families can check the guide, then pay another way or put it back.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'wf_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['food'], $wic_src['benefits'], $wic_src['retail'], $wic_src['txshop'], $wic_src['mnvendors'], $wic_src['venapdf'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'wf_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. Who decides which brands and package sizes are on the authorized food list in your state?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'Who decides which brands and package sizes are on the authorized food list in your state?',
+							'options'          => array(
+								array( 'text' => 'The WIC state agency', 'correct' => true ),
+								array( 'text' => 'Each grocery store', 'feedback' => 'Stores stock the foods, but the state agency decides which brands and sizes are authorized.' ),
+								array( 'text' => 'Each participant', 'feedback' => 'Participants choose from the list, but the state agency sets it.' ),
+							),
+							'feedback_correct' => 'Right — the state agency sets the list within the federal rules.',
+							'explain'          => 'wf_list',
+						),
+					),
+					array(
+						'key'    => 'wf_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: WIC food packages are designed to supply all of a family\'s food each month.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: WIC food packages are designed to supply all of a family\'s food each month.',
+							'answer'             => false,
+							'feedback_correct'   => 'Correct. The packages are supplemental — they add foods chosen for specific nutritional needs.',
+							'feedback_incorrect' => 'WIC foods are supplemental: they add foods chosen for specific nutritional needs rather than covering everything.',
+							'explain'            => 'wf_what',
+						),
+					),
+					array(
+						'key'    => 'wf_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. A participant tells you their yogurt did not scan as a WIC item. What is a helpful first step?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'A participant tells you their yogurt did not scan as a WIC item. What is a helpful first step?',
+							'options'          => array(
+								array( 'text' => 'Check their remaining benefits and the shopping guide for the right brand and size', 'correct' => true ),
+								array( 'text' => 'Tell them WIC never covers yogurt', 'feedback' => 'Yogurt can be part of a WIC food package. The brand, size or remaining benefits are more likely to be the issue.' ),
+								array( 'text' => 'Tell them to pick any other yogurt next time', 'feedback' => 'Only items on the state\'s list, and within the family\'s benefits, will be approved.' ),
+							),
+							'feedback_correct' => 'Right — the balance and the shopping guide answer most scanning questions.',
+							'explain'          => 'wf_help',
+						),
+					),
+				),
+			),
+		),
+	),
+
+	/* ------------------------------------------------------------------ */
+	'wic_ewic'           => array(
+		'title'    => 'eWIC: Helping Participants Use Their Benefits',
+		'excerpt'  => $wic_src_excerpt . 'How the WIC card works, setting a PIN, checking benefits, what happens at checkout, and what to do when something goes wrong.',
+		'required' => true,
+		'groups'   => array( 'staff' ),
+		'due_days' => 30,
+		'credit'   => array( 'Customer service', 0.5 ),
+		'validity' => 0,
+		'modules'  => array(
+			array(
+				'title'  => 'Using the WIC card',
+				'slides' => array(
+					array(
+						'key'     => 'we_intro',
+						'image'   => 'store-counter.svg',
+						'alt'     => 'Illustration of a store counter with a striped awning, shelves of goods and a cashier at the register.',
+						'title'   => 'Benefits on a card',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>WIC families receive their food benefits electronically, on a card that works much like a debit card at WIC-approved grocery stores and farmers\' markets. This is usually called WIC EBT, or eWIC.</p><p>This course covers how the card works, how families check their benefits, what happens at checkout and how to help when something goes wrong. Card details vary by state, so follow your state agency\'s procedures.</p>',
+						'script'  => 'WIC families receive their food benefits electronically, on a card that works much like a debit card at approved stores and farmers\' markets. This is usually called WIC EBT, or eWIC. This course covers how the card works, how families check their benefits, what happens at checkout, and how to help when something goes wrong. Card details vary by state, so follow your state\'s procedures.',
+						'seconds' => 45,
+					),
+					array(
+						'key'     => 'we_how',
+						'title'   => 'How the card works',
+						'layout'  => 'text',
+						'html'    => '<p>The card carries the family\'s food benefits: specific foods and amounts for the benefit period, plus the cash-value benefit for fruits and vegetables. The benefits of every eligible family member are combined on the card.</p><p>Behind the scenes, state systems are either <strong>online</strong>, using a magnetic-stripe card, or <strong>offline</strong>, using a smart card with a chip. National technical standards keep things consistent for state agencies, stores and processors.</p>',
+						'script'  => 'The WIC card carries the family\'s food benefits: specific foods and amounts, plus a fruit and vegetable benefit. The benefits of every eligible family member are combined on the card. Behind the scenes, state systems are either online, using a magnetic stripe card, or offline, using a smart card with a chip. National standards keep things consistent for states and stores.',
+						'seconds' => 50,
+					),
+					array(
+						'key'     => 'we_pin',
+						'title'   => 'The PIN',
+						'layout'  => 'callout',
+						'html'    => '<ul><li>Families set a PIN before their first shopping trip. How they do it depends on the state — Texas, for example, offers an app and a card management phone line.</li><li>Encourage a PIN that is hard to guess: not 1234, not repeated digits and not a birthday.</li><li>The shopper enters the PIN themselves. Store staff should never ask for it.</li><li>If a family asks someone else to shop for them, that person needs the card and the PIN — so it should be someone they trust.</li></ul>',
+						'script'  => 'Families set a PIN before their first shopping trip, using whatever method their state provides. Encourage a PIN that is hard to guess: not one two three four, not repeated digits, and not a birthday. The shopper always enters the PIN themselves, and store staff should never ask for it. If someone else shops for the family, choose a person they trust.',
+						'seconds' => 50,
+					),
+					array(
+						'key'     => 'we_balance',
+						'title'   => 'Checking benefits',
+						'layout'  => 'text',
+						'html'    => '<p>Families can check what is left on their card in several ways. Select each one to learn more.</p>',
+						'script'  => 'Families can check what is left on their card in several ways: an app or online portal where the state offers one, a printed benefit list from the WIC office, or a balance receipt from the store. Select each option. And remind families to use their benefits before the benefit period ends.',
+						'seconds' => 50,
+						'layers'  => array(
+							array( 'label' => 'App or online portal', 'content' => 'Many states offer one. Texas WIC\'s myWIC app, for example, shows benefits and the shopping guide, and can scan items to check whether they are approved.' ),
+							array( 'label' => 'Printed benefit list', 'content' => 'The WIC office can print a list of the family\'s current benefits.' ),
+							array( 'label' => 'Store receipt', 'content' => 'A cashier can print a receipt showing the current balance.' ),
+							array( 'label' => 'Use benefits in time', 'content' => 'Benefits are issued for a set period. Texas WIC, for example, reminds families that food benefits left on the card do not roll over to the next month. Check your state\'s rules.' ),
+						),
+					),
+					array(
+						'key'     => 'we_checkout',
+						'title'   => 'At the checkout',
+						'layout'  => 'text',
+						'html'    => '<p>Checkout steps vary a little by state and store. Texas WIC describes them like this:</p><ol><li>Once everything is scanned, the WIC items are paid for first.</li><li>The shopper pays with the WIC card and enters the PIN.</li><li>The store provides two receipts: one shows the starting balance, the other shows what will come off the card.</li><li>The shopper checks the items, approves the purchase and keeps the receipts.</li></ol><p>Families do not have to buy everything at once — they can spread their benefits over several trips.</p>',
+						'script'  => 'Checkout steps vary a little by state. Texas WIC describes them like this. After everything is scanned, WIC items are paid first. The shopper uses the card and enters the PIN. The store gives two receipts, one with the starting balance and one showing what will come off the card. The shopper checks, approves and keeps the receipts. Families can spread benefits over several trips.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'we_trouble',
+						'title'   => 'When something goes wrong',
+						'layout'  => 'callout',
+						'html'    => '<p><strong>An item did not scan:</strong> check the remaining benefits and the shopping guide for the right brand and size. The family can pay for the item another way or put it back. Some states, such as Texas, let families report an item they think should have scanned.</p><p><strong>Lost, stolen or damaged card:</strong> the family should contact the WIC office, or the state\'s card line, as soon as possible so the card can be cancelled, the benefits protected and a replacement issued.</p><p><strong>Anything else:</strong> follow your state agency\'s eWIC procedures, and ask your supervisor if you are unsure.</p>',
+						'script'  => 'If an item did not scan, check the remaining benefits and the shopping guide for the right brand and size. The family can pay another way or put it back. If a card is lost, stolen or damaged, the family should contact the WIC office or the state card line quickly so the card is cancelled and the benefits protected. For anything else, follow your state\'s procedures.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'we_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['benefits'], $wic_src['food'], $wic_src['ebt'], $wic_src['txcard'], $wic_src['txshop'], $wic_src['mnreq'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'we_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. A participant asks for advice on choosing a PIN. What is the best advice?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'A participant asks for advice on choosing a PIN. What is the best advice?',
+							'options'          => array(
+								array( 'text' => 'Choose a PIN that is hard to guess — not 1234, repeated digits or a birthday', 'correct' => true ),
+								array( 'text' => 'Use a child\'s birthday so it is easy to remember', 'feedback' => 'Birthdays are easy for others to guess. A PIN should be hard to guess.' ),
+								array( 'text' => 'Tell you the PIN so you can note it on their file', 'feedback' => 'The PIN belongs to the family. Staff should never need to know it — store staff must never ask for it.' ),
+							),
+							'feedback_correct' => 'Right — a hard-to-guess PIN protects the family\'s benefits.',
+							'explain'          => 'we_pin',
+						),
+					),
+					array(
+						'key'    => 'we_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: in Texas, food benefits left on the card at the end of the month roll over to the next month.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: in Texas, food benefits left on the WIC card at the end of the month roll over to the next month.',
+							'answer'             => false,
+							'feedback_correct'   => 'Correct. Texas WIC tells families that leftover food benefits do not roll over, so they should use them in time.',
+							'feedback_incorrect' => 'Texas WIC tells families that leftover food benefits do not roll over. Encourage families to use benefits before the period ends.',
+							'explain'            => 'we_balance',
+						),
+					),
+					array(
+						'key'    => 'we_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. A family calls to say their WIC card was stolen. What should happen first?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'A family calls to say their WIC card was stolen. What should happen first?',
+							'options'          => array(
+								array( 'text' => 'Contact the WIC office or state card line so the card is cancelled and the benefits protected', 'correct' => true ),
+								array( 'text' => 'Wait until the next benefit period starts', 'feedback' => 'Waiting puts the remaining benefits at risk. Report it straight away so the card can be cancelled.' ),
+								array( 'text' => 'Borrow a friend\'s WIC card in the meantime', 'feedback' => 'Each card carries one family\'s benefits. Report the stolen card and get a replacement.' ),
+							),
+							'feedback_correct' => 'Right — acting quickly protects the family\'s benefits.',
+							'explain'          => 'we_trouble',
+						),
+					),
+				),
+			),
+		),
+	),
+
+	/* ------------------------------------------------------------------ */
+	'wic_breastfeeding'  => array(
+		'title'    => 'Breastfeeding Support in WIC',
+		'excerpt'  => $wic_src_excerpt . 'Why breastfeeding is a WIC priority, what WIC offers breastfeeding families, how peer counselors fit in, and the part every staff member plays.',
+		'required' => false,
+		'groups'   => array(),
+		'due_days' => 45,
+		'credit'   => array( 'Continuing education', 0.75 ),
+		'validity' => 0,
+		'modules'  => array(
+			array(
+				'title'  => 'Supporting breastfeeding families',
+				'slides' => array(
+					array(
+						'key'     => 'wbf_intro',
+						'image'   => 'conversation.svg',
+						'alt'     => 'Illustration of two people talking, each with a speech bubble.',
+						'title'   => 'Everyone has a part',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>Breastfeeding is a priority in WIC. According to USDA, all WIC staff are trained to promote breastfeeding and to support new breastfeeding mothers and babies — not only the breastfeeding specialists.</p><p>This course covers what WIC offers, who does what, and how you can help.</p>',
+						'script'  => 'Breastfeeding is a priority in WIC. According to USDA, all WIC staff are trained to promote breastfeeding and to support new breastfeeding mothers and their babies. That means everyone, not only the breastfeeding specialists. This course covers what WIC offers breastfeeding families, who does what, and how you can help in your own role.',
+						'seconds' => 40,
+					),
+					array(
+						'key'     => 'wbf_priority',
+						'title'   => 'Why it is a priority',
+						'layout'  => 'text',
+						'html'    => '<p>WIC strongly encourages mothers to breastfeed unless there is a medical reason not to.</p><p>Program rules require WIC state and local agencies to have policies and procedures that make sure breastfeeding support is available during pregnancy and after the birth — especially at the times a mother is most likely to need help.</p>',
+						'script'  => 'WIC strongly encourages mothers to breastfeed unless there is a medical reason not to. Program rules require state and local WIC agencies to have policies and procedures so that breastfeeding support is available during pregnancy and after the birth, and especially at the times when a mother is most likely to need help.',
+						'seconds' => 40,
+					),
+					array(
+						'key'     => 'wbf_offers',
+						'title'   => 'What WIC offers',
+						'layout'  => 'text',
+						'html'    => '<p>USDA lists several kinds of breastfeeding promotion and support in WIC. Select each one.</p>',
+						'script'  => 'USDA lists several kinds of breastfeeding promotion and support in WIC. There is guidance, counseling and educational material for families. Breastfeeding participants get more food, and can stay on the program for longer. There are breastfeeding aids such as pumps. And there are trained staff at every level. Select each one to learn more.',
+						'seconds' => 50,
+						'layers'  => array(
+							array( 'label' => 'Guidance and counseling', 'content' => 'Guidance on what to expect, counseling, and educational materials for breastfeeding families.' ),
+							array( 'label' => 'More food, for longer', 'content' => 'Breastfeeding participants receive a greater quantity and variety of foods and can take part in the program for longer. The 2024 food package update also created a separate, enhanced package for partially breastfeeding participants.' ),
+							array( 'label' => 'Breastfeeding aids', 'content' => 'Items such as breast pumps and breast shells.' ),
+							array( 'label' => 'Trained staff', 'content' => 'Staff trained to promote and support breastfeeding, including peer counselors and designated breastfeeding experts.' ),
+						),
+					),
+					array(
+						'key'     => 'wbf_peer',
+						'title'   => 'Peer counselors',
+						'layout'  => 'callout',
+						'html'    => '<p>Many WIC agencies run breastfeeding peer counseling programs. Under USDA\'s model, a peer counselor:</p><ul><li>is a trained paraprofessional recruited from the community WIC serves;</li><li>has personal experience of breastfeeding at least one baby;</li><li>can be reached outside usual clinic hours and outside the clinic;</li><li>supports normal breastfeeding, and passes anything beyond that to a WIC Designated Breastfeeding Expert.</li></ul><p>Peer counselors also get regular supervision and take part in clinic staff meetings as part of the WIC team.</p>',
+						'script'  => 'Many WIC agencies run breastfeeding peer counseling programs. In USDA\'s model, a peer counselor is a trained paraprofessional from the community WIC serves, who has breastfed at least one baby, and who can be reached outside usual clinic hours. Peer counselors support normal breastfeeding. Anything beyond that goes to a WIC Designated Breastfeeding Expert.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wbf_family',
+						'image'   => 'laptop-course.svg',
+						'alt'     => 'Illustration of a laptop showing a course outline, a video panel and a progress bar.',
+						'title'   => 'Resources for families',
+						'layout'  => 'text',
+						'html'    => '<p>USDA\'s WIC Breastfeeding Support website is written for families. It is organized by stage — thinking about breastfeeding, the first days, working through challenges and beyond — and covers topics such as getting a good latch, worries about milk supply, pumping and going back to work.</p><p>It also reassures families that when breastfeeding is not working, help is available. Point families to it, and to your clinic\'s breastfeeding staff.</p>',
+						'script'  => 'USDA\'s WIC Breastfeeding Support website is written for families. It is organized by stage, from thinking about breastfeeding, to the first days, to working through challenges. It covers topics such as a good latch, milk supply worries, pumping and going back to work, and it reassures families that help is available. Point families to it, and to your clinic\'s breastfeeding staff.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wbf_role',
+						'title'   => 'Your part',
+						'layout'  => 'callout',
+						'html'    => '<ul><li>Mention breastfeeding support early — during pregnancy as well as after the baby arrives.</li><li>Listen for the mother\'s own breastfeeding goals and concerns.</li><li>Know who your clinic\'s peer counselors and breastfeeding experts are, and how families can reach them.</li><li>Stay within your role, and pass questions beyond normal breastfeeding to your clinic\'s designated breastfeeding expert.</li></ul>',
+						'script'  => 'Here is how you can help. Mention breastfeeding support early, during pregnancy as well as after the birth. Listen for the mother\'s own goals and concerns. Know who your clinic\'s peer counselors and breastfeeding experts are, and how families can reach them. And stay within your role, passing questions beyond normal breastfeeding to the designated expert.',
+						'seconds' => 50,
+					),
+					array(
+						'key'     => 'wbf_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['bf'], $wic_src['bfsite'], $wic_src['peer'], $wic_src['food'], $wic_src['venapdf'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'wbf_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. A mother asks a peer counselor about a problem that goes beyond normal breastfeeding. What should happen?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'A mother asks a peer counselor about a problem that goes beyond normal breastfeeding. What should happen?',
+							'options'          => array(
+								array( 'text' => 'The peer counselor refers her to the WIC Designated Breastfeeding Expert', 'correct' => true ),
+								array( 'text' => 'The peer counselor handles it alone anyway', 'feedback' => 'Peer counselors have a defined scope: normal breastfeeding. Problems beyond it go to the designated expert.' ),
+								array( 'text' => 'The mother is told to stop breastfeeding', 'feedback' => 'That is not the peer counselor\'s decision. The right step is a referral to the designated breastfeeding expert.' ),
+							),
+							'feedback_correct' => 'Right — peer counselors refer anything outside their scope to the designated expert.',
+							'explain'          => 'wbf_peer',
+						),
+					),
+					array(
+						'key'    => 'wbf_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: in WIC, only breastfeeding specialists are expected to promote and support breastfeeding.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: in WIC, only breastfeeding specialists are expected to promote and support breastfeeding.',
+							'answer'             => false,
+							'feedback_correct'   => 'Correct. USDA says all WIC staff are trained to promote and support breastfeeding.',
+							'feedback_incorrect' => 'All WIC staff are trained to promote and support breastfeeding, not only the specialists.',
+							'explain'            => 'wbf_intro',
+						),
+					),
+					array(
+						'key'    => 'wbf_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. Which of these does WIC offer breastfeeding participants?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'Which of these does WIC offer breastfeeding participants?',
+							'options'          => array(
+								array( 'text' => 'A greater quantity and variety of foods', 'correct' => true ),
+								array( 'text' => 'Cash payments', 'feedback' => 'WIC does not give cash. Breastfeeding participants receive more food, for longer, plus support and aids such as pumps.' ),
+								array( 'text' => 'Free child care', 'feedback' => 'Child care is not a WIC benefit. WIC offers more food, counseling, breastfeeding aids and trained staff.' ),
+							),
+							'feedback_correct' => 'Right — breastfeeding participants receive more food, and can take part for longer.',
+							'explain'          => 'wbf_offers',
+						),
+					),
+				),
+			),
+		),
+	),
+
+	/* ------------------------------------------------------------------ */
+	'wic_civil_rights'   => array(
+		'title'    => 'Civil Rights and Nondiscrimination in WIC — Annual',
+		'excerpt'  => $wic_src_excerpt . 'Yearly refresher: what nondiscrimination means in WIC, where the nondiscrimination statement must appear, telling people their rights, and handling complaints.',
+		'required' => true,
+		'groups'   => array( 'staff', 'intern' ),
+		'due_days' => 30,
+		'credit'   => array( 'Compliance', 0.75 ),
+		'validity' => 12,
+		'modules'  => array(
+			array(
+				'title'  => 'Fair treatment for everyone',
+				'slides' => array(
+					array(
+						'key'     => 'wcr_intro',
+						'image'   => 'culture.svg',
+						'alt'     => 'Illustration of three people of different backgrounds seated together at a long table.',
+						'title'   => 'Why this training is yearly',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>Everyone who works in WIC shares responsibility for making sure every applicant and participant is treated fairly. Minnesota WIC, for example, requires its staff to complete WIC civil rights training every year; check your own state agency\'s requirement. This course shows the kinds of topics such training covers.</p><p>USDA has issued a memo modifying its civil rights guidance for nutrition programs (document CRD 01-2026), so always follow your state agency\'s current instructions.</p>',
+						'script'  => 'Everyone who works in WIC shares responsibility for making sure every applicant and participant is treated fairly. Minnesota WIC, for example, requires its staff to complete civil rights training every year, so check your own state\'s requirement. This course shows the kinds of topics such training covers. USDA has recently modified its civil rights guidance for nutrition programs, so always follow your state agency\'s current instructions.',
+						'seconds' => 45,
+					),
+					array(
+						'key'     => 'wcr_law',
+						'title'   => 'What the rules say',
+						'layout'  => 'text',
+						'html'    => '<p>Federal civil rights law and USDA rules prohibit discrimination in any program or activity USDA runs or funds — including WIC. The rule covers USDA itself and every agency, clinic and organization that runs or takes part in the program.</p><p>The protected bases are listed in USDA\'s nondiscrimination statement; they include race, color, national origin, sex, disability and age. Retaliation against someone for earlier civil rights activity is also prohibited. The full list has changed over time, and USDA notes that not every basis applies to every program — so rely on the current statement from USDA or your state agency.</p>',
+						'script'  => 'Federal civil rights law and USDA rules prohibit discrimination in any program USDA runs or funds, including WIC. That covers every agency, clinic and organization involved. The protected bases, listed in USDA\'s nondiscrimination statement, include race, color, national origin, sex, disability and age, and retaliation is also prohibited. The list has changed over time, so rely on the current statement.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'wcr_nds',
+						'title'   => 'The nondiscrimination statement',
+						'layout'  => 'callout',
+						'html'    => '<p>The nondiscrimination statement (NDS) is USDA\'s official wording that tells people their rights and how to file a complaint. There is a <strong>full</strong> version and a <strong>short</strong>, one-line version stating that the organization is an equal opportunity provider.</p><p>Minnesota WIC\'s guidance, for example, requires the statement on:</p><ul><li>WIC public notices and outreach, where the short version can be used;</li><li>websites, through a link to the full statement on the home page;</li><li>"vital" documents that affect a person\'s eligibility or participation, in the same font size as most of the text.</li></ul><p>Copy the current wording from USDA\'s NDS page or your state agency rather than retyping it from memory.</p>',
+						'script'  => 'The nondiscrimination statement is USDA\'s official wording that tells people their rights and how to complain. There is a full version and a short one-line version. Minnesota WIC, for example, requires it on public notices and outreach, on websites through a home page link, and on vital documents that affect eligibility or participation. Always copy the current official wording.',
+						'seconds' => 65,
+					),
+					array(
+						'key'     => 'wcr_notice',
+						'title'   => 'Telling people about their rights',
+						'layout'  => 'text',
+						'html'    => '<p>People can only use their rights if they know about them. Select each item to see how WIC agencies let people know.</p>',
+						'script'  => 'People can only use their rights if they know about them. WIC agencies display posters, let people know about free interpreter services, offer accommodations for disabilities on request, and give participants their rights and responsibilities. Select each item to learn more.',
+						'seconds' => 50,
+						'layers'  => array(
+							array( 'label' => 'Posters', 'content' => 'Display USDA\'s "And Justice for All" poster where applicants and participants will see it. Minnesota WIC also requires an interpreter services poster.' ),
+							array( 'label' => 'Language help', 'content' => 'Let applicants and participants know that free interpreter services are available. Program information may also be available in languages other than English.' ),
+							array( 'label' => 'Disability accommodations', 'content' => 'Let people know that accommodations are available on request, including other ways to receive program information, such as Braille, large print or American Sign Language.' ),
+							array( 'label' => 'Rights and responsibilities', 'content' => 'Give participants a copy of their rights and responsibilities at certification, following your state\'s procedure.' ),
+						),
+					),
+					array(
+						'key'     => 'wcr_complaint',
+						'title'   => 'If someone wants to complain',
+						'layout'  => 'text',
+						'html'    => '<p>Anyone who believes they were treated unfairly has the right to file a discrimination complaint, and WIC staff can help them do it — for example, with the USDA Program Discrimination Complaint Form (AD-3027), or a letter to USDA that gives the same information. How to submit it is set out in the nondiscrimination statement.</p><p>Then follow your state agency\'s procedure. Minnesota WIC, for example, asks staff to notify the right state contacts, record the date and nature of the complaint, who handled it and what was done next, and keep complaint records confidential.</p>',
+						'script'  => 'Anyone who believes they were treated unfairly has the right to file a discrimination complaint, and WIC staff can help, for example with the USDA complaint form or a letter to USDA. Then follow your state\'s procedure: notify the right people, record the date and nature of the complaint, who handled it and what happened next, and keep complaint records confidential.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'wcr_data',
+						'title'   => 'Race and ethnicity information',
+						'layout'  => 'callout',
+						'html'    => '<p>Federal requirements call for WIC to collect race and ethnicity information about the people it serves. Participants, or a parent or guardian, are asked to choose their own categories, and may choose more than one.</p><p>The information is used only for statistical reporting. It has no effect on anyone\'s eligibility.</p>',
+						'script'  => 'Federal requirements call for WIC to collect race and ethnicity information about the people it serves. Participants, or a parent or guardian, are asked to choose their own categories, and they may choose more than one. The information is used only for statistical reporting, and it has no effect on anyone\'s eligibility for WIC.',
+						'seconds' => 40,
+					),
+					array(
+						'key'     => 'wcr_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['nds'], $wic_src['cr'], $wic_src['cr113'], $wic_src['mncr'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'wcr_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. You are preparing a new flyer about WIC services. What should you do about the nondiscrimination statement?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'You are preparing a new flyer about WIC services. What should you do about the nondiscrimination statement?',
+							'options'          => array(
+								array( 'text' => 'Include the required version, copied from the current USDA or state agency wording', 'correct' => true ),
+								array( 'text' => 'Leave it off — it is only needed on websites', 'feedback' => 'Public notices and outreach need the statement too, not only websites.' ),
+								array( 'text' => 'Write your own shorter version in plain words', 'feedback' => 'The wording is set by USDA. Use the official version your state agency provides.' ),
+							),
+							'feedback_correct' => 'Right — outreach materials need the statement, in its official wording.',
+							'explain'          => 'wcr_nds',
+						),
+					),
+					array(
+						'key'    => 'wcr_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: a participant\'s answers about race and ethnicity can affect whether they are eligible for WIC.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: a participant\'s answers about race and ethnicity can affect whether they are eligible for WIC.',
+							'answer'             => false,
+							'feedback_correct'   => 'Correct. The information is used only for statistical reporting and has no effect on eligibility.',
+							'feedback_incorrect' => 'Race and ethnicity information is used only for statistical reporting. It never affects eligibility.',
+							'explain'            => 'wcr_data',
+						),
+					),
+					array(
+						'key'    => 'wcr_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. A participant says they were treated unfairly because of a disability and want to complain. What should you do?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'A participant says they were treated unfairly because of a disability and want to complain. What should you do?',
+							'options'          => array(
+								array( 'text' => 'Help them file a complaint and follow your state agency\'s procedure', 'correct' => true ),
+								array( 'text' => 'Suggest they let it go this time', 'feedback' => 'Everyone has the right to file a complaint. Help them, and follow your state\'s procedure.' ),
+								array( 'text' => 'Tell them only USDA staff can help with complaints', 'feedback' => 'WIC staff can help someone file a complaint, for example with the USDA complaint form.' ),
+							),
+							'feedback_correct' => 'Right — help them file, record it, and follow your state\'s procedure.',
+							'explain'          => 'wcr_complaint',
+						),
+					),
+				),
+			),
+		),
+	),
+
+	/* ------------------------------------------------------------------ */
+	'wic_vendor_annual'  => array(
+		'title'    => 'Vendor Annual Training: Selling WIC Foods Correctly',
+		'excerpt'  => $wic_src_excerpt . 'For store staff at authorized WIC stores: how stores are authorized, correct WIC transactions, fair pricing, and what is never allowed. Your state\'s vendor agreement sets the actual rules.',
+		'required' => false,
+		'groups'   => array(),
+		'due_days' => 0,
+		'credit'   => array( 'Vendor training', 0.75 ),
+		'validity' => 0,
+		'vendor'   => true,
+		'modules'  => array(
+			array(
+				'title'  => 'WIC at the register',
+				'slides' => array(
+					array(
+						'key'     => 'wv_intro',
+						'image'   => 'store-counter.svg',
+						'alt'     => 'Illustration of a store counter with a striped awning, shelves of goods and a cashier at the register.',
+						'title'   => 'About this training',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>Authorized WIC stores are where families actually get their WIC foods. This course covers the habits that keep WIC transactions correct and fair.</p><p>The rules that bind your store are in your state\'s vendor agreement and vendor training. Many examples here come from Minnesota WIC\'s published vendor requirements, to show the kinds of rules states set.</p>',
+						'script'  => 'Authorized WIC stores are where families actually get their WIC foods. This course covers the habits that keep WIC transactions correct and fair. The rules that bind your store are in your state\'s vendor agreement and vendor training. Many examples here come from Minnesota\'s published vendor requirements, to show the kinds of rules states set.',
+						'seconds' => 45,
+					),
+					array(
+						'key'     => 'wv_auth',
+						'title'   => 'How stores are authorized',
+						'layout'  => 'text',
+						'html'    => '<p>Each WIC state agency authorizes the stores that can accept WIC. It looks at things such as food prices, the variety and quantity of WIC foods the store stocks, and the business integrity of the owner — including whether the owner has been disqualified from SNAP.</p><p>There is no fee for WIC authorization, and states only need to authorize enough stores to give families good access. In Minnesota, for example, an authorization cannot be transferred, and the state must be told before any change of ownership.</p>',
+						'script'  => 'Each WIC state agency authorizes the stores that can accept WIC. It looks at food prices, the variety and quantity of WIC foods the store stocks, and the business integrity of the owner, including any SNAP disqualification. There is no fee to be authorized. In Minnesota, for example, an authorization cannot be transferred, and the state must be told before an ownership change.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wv_register',
+						'title'   => 'A correct WIC transaction',
+						'layout'  => 'callout',
+						'html'    => '<ul><li>Ring up <strong>only WIC-allowed foods</strong> in a WIC transaction, and scan the exact item the customer is buying.</li><li><strong>No substitutions</strong> — a food that is not on the card cannot be swapped in.</li><li>The customer enters their own PIN. <strong>Never ask for it.</strong></li><li>If fruits and vegetables cost more than the benefit, let the customer pay the difference another way (a Minnesota rule, for example).</li><li>Give the customer the receipt for the WIC transaction, even if they do not ask for it.</li></ul>',
+						'script'  => 'A correct WIC transaction follows a few rules. Ring up only WIC-allowed foods, and scan the exact item being bought. No substitutions. The customer enters their own PIN, and you never ask for it. If fruits and vegetables cost more than the benefit, let the customer pay the difference another way. And always give the receipt for the WIC transaction.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wv_price',
+						'title'   => 'Fair prices and offers',
+						'layout'  => 'text',
+						'html'    => '<p>WIC customers must be charged fairly. Select each item to see how — the examples follow Minnesota\'s published vendor requirements.</p>',
+						'script'  => 'WIC customers must be charged fairly. That means the same price as everyone else, including sales and specials. It means accepting the same coupons you accept from other shoppers. It means no extra fees, and no special incentives aimed only at WIC shoppers. Select each item to see the details, which follow Minnesota\'s published vendor requirements.',
+						'seconds' => 50,
+						'layers'  => array(
+							array( 'label' => 'Same price as everyone', 'content' => 'Charge a WIC customer the same amount as any other customer, including sale prices and other specials.' ),
+							array( 'label' => 'Coupons', 'content' => 'If your store normally accepts coupons, accept them from WIC customers too. In Minnesota, for example, a buy-one-get-one-free item is given in addition to the foods on the card.' ),
+							array( 'label' => 'No extra fees', 'content' => 'Never charge WIC customers any additional or special fee.' ),
+							array( 'label' => 'Incentives', 'content' => 'Do not offer incentives only to WIC customers to attract their business. Offers made to all customers, such as loyalty rewards, must also be open to WIC customers.' ),
+						),
+					),
+					array(
+						'key'     => 'wv_never',
+						'title'   => 'What is never allowed',
+						'layout'  => 'callout',
+						'html'    => '<p>Minnesota\'s vendor requirements, for example, rule out:</p><ul><li><strong>Rain checks, IOUs or store credit</strong> for WIC foods. Everything paid for in a WIC transaction must be handed over at the time.</li><li><strong>Cash refunds</strong> for WIC foods, or <strong>exchanges</strong> for different foods.</li></ul><p>Minnesota\'s one exception: a spoiled or unusable item can be swapped for the identical item, one for one. Check your own state\'s rules for returns.</p>',
+						'script'  => 'Some things are never allowed. No rain checks, IOUs or store credit for WIC foods: everything paid for must be handed over at the time. No cash refunds for WIC foods, and no exchanges for different foods. In Minnesota, the one exception is swapping a spoiled item for the identical item. Check your own state\'s rules for returns.',
+						'seconds' => 45,
+					),
+					array(
+						'key'     => 'wv_people',
+						'image'   => 'handshake.svg',
+						'alt'     => 'Illustration of two hands meeting in a handshake below a star.',
+						'title'   => 'Treating every customer well',
+						'layout'  => 'text',
+						'html'    => '<p>Federal law prohibits discrimination in every part of WIC, including when a family shops at an authorized store. WIC customers must receive the same courteous treatment as every other customer.</p><p>If an item is not allowed, politely explain that it cannot be bought with the WIC card. If a situation turns difficult, stay calm and use your state\'s reporting route — Minnesota, for example, has a customer incident report.</p><p>The store is responsible for every cashier\'s WIC transactions, so make sure everyone who handles WIC is trained. In Minnesota, a store representative completes approved WIC training at least once a year and passes it on to all cashiers.</p>',
+						'script'  => 'Federal law prohibits discrimination in every part of WIC, including in your store, so WIC customers get the same courtesy as everyone else. If an item is not allowed, explain politely. If things turn difficult, stay calm and use your state\'s reporting route. The store is responsible for every cashier\'s WIC transactions, so make sure everyone who handles WIC is trained.',
+						'seconds' => 60,
+					),
+					array(
+						'key'     => 'wv_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['retail'], $wic_src['mnreq'], $wic_src['mnfaq'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'wv_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. A WIC customer\'s cereal is on sale this week. What do you charge?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'A WIC customer\'s cereal is on sale this week. What do you charge?',
+							'options'          => array(
+								array( 'text' => 'The sale price — the same as any other customer', 'correct' => true ),
+								array( 'text' => 'The regular price, because WIC is paying', 'feedback' => 'WIC customers must be charged the same as any other customer, including sale prices.' ),
+								array( 'text' => 'A little extra to cover processing', 'feedback' => 'Extra or special fees for WIC customers are never allowed.' ),
+							),
+							'feedback_correct' => 'Right — WIC customers always get the same price as everyone else.',
+							'explain'          => 'wv_price',
+						),
+					),
+					array(
+						'key'    => 'wv_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: under the Minnesota vendor rules used in this course, you can give a customer a rain check for an out-of-stock WIC food.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: under the Minnesota vendor rules used in this course, you can give a customer a rain check for an out-of-stock WIC food.',
+							'answer'             => false,
+							'feedback_correct'   => 'Correct. Rain checks, IOUs and credit are not allowed for WIC foods.',
+							'feedback_incorrect' => 'Rain checks are not allowed. The customer can use those benefits another time or at another store.',
+							'explain'            => 'wv_never',
+						),
+					),
+					array(
+						'key'    => 'wv_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. The card reader asks for a PIN during a WIC transaction. What should you do?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'The card reader asks for a PIN during a WIC transaction. What should you do?',
+							'options'          => array(
+								array( 'text' => 'Let the customer enter it themselves', 'correct' => true ),
+								array( 'text' => 'Ask the customer to tell you the PIN so you can type it', 'feedback' => 'A cashier should never ask for or know a customer\'s PIN.' ),
+								array( 'text' => 'Skip the PIN for regular customers you know', 'feedback' => 'The customer must enter the PIN in every WIC transaction.' ),
+							),
+							'feedback_correct' => 'Right — the PIN is the customer\'s alone.',
+							'explain'          => 'wv_register',
+						),
+					),
+				),
+			),
+		),
+	),
+
+	/* ------------------------------------------------------------------ */
+	'wic_vena'           => array(
+		'title'    => 'VENA: Participant-Centered Nutrition Assessment',
+		'excerpt'  => $wic_src_excerpt . 'An introduction to Value Enhanced Nutrition Assessment: what it is, its six steps, springboard questions, building rapport, and turning an assessment into tailored services.',
+		'required' => false,
+		'groups'   => array(),
+		'due_days' => 60,
+		'credit'   => array( 'Continuing education', 1 ),
+		'validity' => 0,
+		'modules'  => array(
+			array(
+				'title'  => 'The VENA approach',
+				'slides' => array(
+					array(
+						'key'     => 'wva_intro',
+						'image'   => 'conversation.svg',
+						'alt'     => 'Illustration of two people talking, each with a speech bubble.',
+						'title'   => 'About VENA',
+						'layout'  => 'text',
+						'html'    => $wic_src_note . '<p>Every WIC certification includes a nutrition assessment. VENA — Value Enhanced Nutrition Assessment — is USDA\'s participant-centered, health-outcome-based approach to doing it well.</p><p>USDA first issued VENA guidance in 2006 and has since updated it, drawing on the experience of state and local WIC staff. Your state agency\'s policies set how assessments are done where you work.</p>',
+						'script'  => 'Every WIC certification includes a nutrition assessment. VENA, which stands for Value Enhanced Nutrition Assessment, is USDA\'s participant-centered approach to doing it well. USDA first issued VENA guidance in 2006 and has since updated it, drawing on the experience of state and local staff. Your state agency\'s policies set how assessments are done where you work.',
+						'seconds' => 45,
+					),
+					array(
+						'key'     => 'wva_what',
+						'title'   => 'What the assessment is for',
+						'layout'  => 'text',
+						'html'    => '<p>The nutrition assessment is a required part of WIC and the starting point for all WIC nutrition services. It is used to determine eligibility, by identifying nutrition risks, and to personalize the services a participant receives.</p><p>VENA puts the participant\'s needs and a healthy outcome at the center. The assessment gathers information in a systematic way while also opening a real conversation about the participant\'s own needs and goals.</p>',
+						'script'  => 'The nutrition assessment is a required part of WIC, and the starting point for all nutrition services. It determines eligibility by identifying nutrition risks, and it personalizes the services a participant receives. VENA puts the participant\'s needs and a healthy outcome at the center: information is gathered systematically, while staff hold a real conversation about the participant\'s own goals.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wva_steps',
+						'title'   => 'Six steps',
+						'layout'  => 'text',
+						'html'    => '<p>The VENA guidance describes the assessment as six steps. Select each one.</p>',
+						'script'  => 'The VENA guidance describes the assessment as six steps. First, set the agenda. Second, collect relevant information. Third, clarify and synthesize what you have learned. Fourth, guide nutrition services. Fifth, document the assessment. And sixth, conduct follow-up at later visits. The process is systematic, but it still leaves room for your judgment. Select each step to learn more.',
+						'seconds' => 70,
+						'layers'  => array(
+							array( 'label' => '1. Set the agenda', 'content' => 'Explain what will happen and why, and ask permission to go ahead. This eases anxiety, shares control of the visit and builds the participant\'s interest.' ),
+							array( 'label' => '2. Collect relevant information', 'content' => 'Anthropometric, biochemical, breastfeeding, clinical, dietary and environmental information. Review earlier records first so people are not asked the same things again.' ),
+							array( 'label' => '3. Clarify and synthesize', 'content' => 'Use critical thinking to organize, evaluate and prioritize what you have learned, and decide whether you need more information.' ),
+							array( 'label' => '4. Guide nutrition services', 'content' => 'Move from the assessment to tailored education, food package changes and referrals.' ),
+							array( 'label' => '5. Document the assessment', 'content' => 'Documentation is a program requirement, and it supports continuity of care for the next staff member.' ),
+							array( 'label' => '6. Conduct follow-up', 'content' => 'Follow up at later visits, as your state agency\'s procedures describe.' ),
+						),
+					),
+					array(
+						'key'     => 'wva_spring',
+						'title'   => 'Springboard questions',
+						'layout'  => 'callout',
+						'html'    => '<p>Rather than asking about every possible condition one at a time, VENA encourages open-ended <strong>springboard questions</strong>. For example, you might invite a pregnant participant to tell you about any concerns or problems she is having with the pregnancy.</p><p>Where the answer points to a need, follow up with <strong>probing questions</strong>. This saves time and leaves more of the visit for tailored services.</p>',
+						'script'  => 'Rather than asking about every possible condition one at a time, VENA encourages open-ended springboard questions. For example, you might invite a pregnant participant to tell you about any concerns or problems she is having with the pregnancy. Where the answer points to a need, follow up with probing questions. This saves time and leaves more of the visit for tailored services.',
+						'seconds' => 50,
+					),
+					array(
+						'key'     => 'wva_rapport',
+						'title'   => 'Rapport, and the screen',
+						'layout'  => 'text',
+						'html'    => '<p>People share more honestly when they feel welcome and respected. Small things help: eye contact, using the person\'s name, asking how they are today.</p><p>Keep the focus on the person, not the computer. Review key history before they come in, set up the room so the screen does not dominate, talk first and enter data afterwards, and ask before turning away to type.</p>',
+						'script'  => 'People share more honestly when they feel welcome and respected. Small things help, like eye contact, using the person\'s name, and asking how they are today. Keep the focus on the person, not the computer. Review key history before they come in, set up the room so the screen does not dominate, talk first and type afterwards, and ask before turning away to type.',
+						'seconds' => 55,
+					),
+					array(
+						'key'     => 'wva_outcome',
+						'title'   => 'From assessment to services',
+						'layout'  => 'callout',
+						'html'    => '<p>A good assessment leads to <strong>customized nutrition education and breastfeeding counseling</strong>, a <strong>tailored food package</strong> and <strong>targeted referrals</strong> where they are needed.</p><p>For example, if an egg allergy comes up during the assessment, the food package is adjusted to remove eggs.</p>',
+						'script'  => 'A good assessment leads to customized nutrition education and breastfeeding counseling, a tailored food package, and targeted referrals where they are needed. For example, if an egg allergy comes up during the assessment, the food package is adjusted to remove eggs. That is the point of VENA: services that fit the person in front of you.',
+						'seconds' => 45,
+					),
+					array(
+						'key'     => 'wva_sources',
+						'title'   => 'Sources',
+						'layout'  => 'text',
+						'html'    => $wic_sources_html( array( $wic_src['vena'], $wic_src['venag'], $wic_src['venapdf'] ) ),
+						'script'  => $wic_sources_script,
+						'seconds' => 25,
+					),
+				),
+			),
+			array(
+				'title'      => 'Check your understanding',
+				'assessment' => true,
+				'slides'     => array(
+					array(
+						'key'    => 'wva_q1',
+						'title'  => 'Question 1',
+						'layout' => 'question',
+						'script' => 'Question one. In the VENA approach, what is the first step of the assessment?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'In the VENA approach, what is the first step of the assessment?',
+							'options'          => array(
+								array( 'text' => 'Set the agenda', 'correct' => true ),
+								array( 'text' => 'Document the assessment', 'feedback' => 'Documenting comes near the end, as step five. The first step is setting the agenda.' ),
+								array( 'text' => 'Tailor the food package', 'feedback' => 'Tailoring comes after the assessment, when you guide nutrition services. The first step is setting the agenda.' ),
+							),
+							'feedback_correct' => 'Right — explaining what will happen, and asking permission, comes first.',
+							'explain'          => 'wva_steps',
+						),
+					),
+					array(
+						'key'    => 'wva_q2',
+						'title'  => 'Question 2',
+						'layout' => 'question',
+						'script' => 'Question two. True or false: VENA recommends asking about every possible medical condition one at a time.',
+						'q'      => array(
+							'type'               => 'tf',
+							'prompt'             => 'True or false: VENA recommends asking about every possible medical condition one at a time.',
+							'answer'             => false,
+							'feedback_correct'   => 'Correct. VENA encourages open-ended springboard questions, followed by probing questions where needed.',
+							'feedback_incorrect' => 'VENA encourages open-ended springboard questions instead, with probing questions where the answer points to a need.',
+							'explain'            => 'wva_spring',
+						),
+					),
+					array(
+						'key'    => 'wva_q3',
+						'title'  => 'Question 3',
+						'layout' => 'question',
+						'script' => 'Question three. Which habit helps keep the focus on the participant during an assessment?',
+						'q'      => array(
+							'type'             => 'mc',
+							'prompt'           => 'Which habit helps keep the focus on the participant during an assessment?',
+							'options'          => array(
+								array( 'text' => 'Talk first, then enter data — and ask before turning to the computer', 'correct' => true ),
+								array( 'text' => 'Type everything while they speak so nothing is missed', 'feedback' => 'Doing both at once pulls your attention to the screen. Talk first, then enter data.' ),
+								array( 'text' => 'Face the screen throughout so you can read their record', 'feedback' => 'Review the record before the visit, then keep your attention on the person.' ),
+							),
+							'feedback_correct' => 'Right — the conversation comes first, the computer second.',
+							'explain'          => 'wva_rapport',
+						),
+					),
+				),
+			),
+		),
+	),
+);

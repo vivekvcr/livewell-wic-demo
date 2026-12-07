@@ -1,0 +1,156 @@
+{
+    "key": "group_bawic_site",
+    "title": "Site settings",
+    "fields": [
+        {
+            "key": "field_bawic_site_tab_header",
+            "label": "Header",
+            "name": "tab_header",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top"
+        },
+        {
+            "key": "field_bawic_site_product_label",
+            "label": "Product name beside the logo",
+            "name": "product_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "WIC Training"
+        },
+        {
+            "key": "field_bawic_site_signin_label",
+            "label": "Sign-in button",
+            "name": "signin_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Sign in"
+        },
+        {
+            "key": "field_bawic_site_signed_in_label",
+            "label": "Button once signed in",
+            "name": "signed_in_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "My training"
+        },
+        {
+            "key": "field_bawic_site_tab_footer",
+            "label": "Footer",
+            "name": "tab_footer",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top"
+        },
+        {
+            "key": "field_bawic_site_footer_tagline",
+            "label": "Line under the logo",
+            "name": "footer_tagline",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Staff training for WIC clinics, presented by"
+        },
+        {
+            "key": "field_bawic_site_presenter_name",
+            "label": "Presented by",
+            "name": "presenter_name",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Brush Art"
+        },
+        {
+            "key": "field_bawic_site_presenter_url",
+            "label": "Presented by — web address",
+            "name": "presenter_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "default_value": "https://www.brushart.com"
+        },
+        {
+            "key": "field_bawic_site_copyright_holder",
+            "label": "Copyright holder",
+            "name": "copyright_holder",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Brush Art Corporation"
+        },
+        {
+            "key": "field_bawic_site_footer_note",
+            "label": "Extra line after the copyright",
+            "name": "footer_note",
+            "type": "text",
+            "instructions": "Optional, e.g. the non-discrimination statement.",
+            "required": 0
+        },
+        {
+            "key": "field_bawic_site_tab_help",
+            "label": "Help desk",
+            "name": "tab_help",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top"
+        },
+        {
+            "key": "field_bawic_site_help_heading",
+            "label": "Heading",
+            "name": "help_heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Training help desk"
+        },
+        {
+            "key": "field_bawic_site_help_phone",
+            "label": "Phone",
+            "name": "help_phone",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_bawic_site_help_email",
+            "label": "Email",
+            "name": "help_email",
+            "type": "email",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_bawic_site_help_hours",
+            "label": "Hours",
+            "name": "help_hours",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "bawic-site-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Header, footer and help desk (brushart-wic-theme).",
+    "show_in_rest": 0,
+    "modified": 1790000000
+}
